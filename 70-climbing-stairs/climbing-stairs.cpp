@@ -1,14 +1,23 @@
 class Solution {
 public:
-    int climbStairs(int n) {
+//memoization
+    int helper(int n, vector<int> &dp){
         if(n <= 2) return n;
-        int count1 = 1;
-        int count2 = 2;
-        for(int i = 3; i <= n; i ++){
-            int curr = count1 + count2;
-            count1 = count2;
-            count2 = curr;
+        if(dp[n] != -1){
+            return dp[n]; 
         }
-        return count2;
+        return dp[n] = helper(n - 1, dp) + helper(n - 2, dp);
     }
+    int climbStairs(int n) {
+        vector<int> dp(n + 1, -1);
+        return helper(n, dp);
+    }
+
+    //tabulation
+    //vector<int> dp(n + 1);
+    //dp[1] = 1; dp[2] = 2;
+    //for(int i = 0; i <= n; i++){
+    //  dp[i] = dp[i - 1] + dp[i - 2]
+    //}
+    //return dp[n]
 };
